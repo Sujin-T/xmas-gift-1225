@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1424">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<title>크리스마스 방탈출 🎄</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+:root{
+  color-scheme:dark;
+  --bg:#0d1424;
+  --card:#162238;
+  --card2:#1d2c46;
+  --deep:#0a1322;
+  --red:#e11d48;
+  --red-d:#9f1239;
+  --gold:#fbbf24;
+  --gold-d:#a16207;
+  --gold-l:#fde68a;
+  --green:#22c55e;
+  --green-d:#15803d;
+  --blue:#60a5fa;
+  --white:#f8fafc;
+  --mute:#93a7c4;
+  --ink:#070a12;
+  --steel:#3b5378;
+  --pad-b:calc(env(safe-area-inset-bottom) + 22px);
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100vh;
+  min-height:100dvh;
+  background:radial-gradient(130% 62% at 50% -12%, #22345a 0%, #0d1424 52%, #060a12 100%);
+  background-attachment:fixed;
+  color:var(--white);
+  font-family:'Galmuri11',monospace;
+  font-size:15px;
+  line-height:1.62;
+  letter-spacing:.01em;
+  padding:calc(env(safe-area-inset-top) + 12px) 12px var(--pad-b);
+  overflow-x:hidden;
+  -webkit-tap-highlight-color:transparent;
+}
+#snow{position:fixed;inset:0;z-index:0;pointer-events:none;image-rendering:pixelated}
+#flash{position:fixed;inset:0;z-index:60;background:#fff;opacity:0;pointer-events:none}
+#flash.fire{animation:flashOut .34s ease-out}
+.wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+
+/* ---------- HUD ---------- */
+.hud{
+  border:4px solid var(--ink);
+  background:linear-gradient(#1b2a45,#131e33);
+  padding:9px 8px 11px;
+  box-shadow:inset 0 4px 0 rgba(255,255,255,.05), 0 5px 0 rgba(0,0,0,.5);
+}
+.hud-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px}
+.hud-tag{font-family:'Press Start 2P','Galmuri11',monospace;font-size:8.5px;letter-spacing:.08em;color:var(--gold)}
+.hud-stage{font-family:'Press Start 2P','Galmuri11',monospace;font-size:8.5px;letter-spacing:.06em;color:var(--mute)}
+.bar{display:flex;align-items:flex-start;justify-content:center;margin-top:9px}
+.lock{
+  flex:1 1 0;min-width:0;max-width:80px;
+  display:flex;flex-direction:column;align-items:center;gap:1px;
+  color:#455a7c;transition:color .3s ease;
+}
+.lock-ico{width:29px;height:29px;display:block;overflow:visible}
+.lock-ico .shackle{transform-box:fill-box;transform-origin:50% 100%;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.lock.on{color:var(--green)}
+.lock.on .lock-ico .shackle{transform:translate(3px,-4px) rotate(-26deg)}
+.lock-num{font-family:'Press Start 2P','Galmuri11',monospace;font-size:6.5px;color:#54688a}
+.lock .chip{
+  font-family:'Press Start 2P','Galmuri11',monospace;font-size:9px;line-height:1;letter-spacing:.03em;
+  color:#415679;background:var(--deep);border:2px solid #2b3e5c;padding:3px 4px;min-width:32px;text-align:center;
+  transition:color .25s ease,background .25s ease,border-color .25s ease;
+}
+.lock.on .chip{color:var(--ink);background:var(--gold);border-color:var(--gold-d);animation:pop .4s ease}
+.seg{flex:0 1 30px;min-width:6px;height:4px;background:#26374f;margin-top:13px}
+.seg.on{background:var(--gold);box-shadow:0 0 8px rgba(251,191,36,.55)}
+
+/* ---------- panels ---------- */
+.screen{display:flex;flex-direction:column;gap:12px;animation:rise .34s ease both}
+.panel{
+  position:relative;border:4px solid var(--ink);background:var(--card);
+  padding:16px 14px;
+  box-shadow:inset 0 0 0 2px #2e4364, 0 6px 0 rgba(0,0,0,.45);
+  display:flex;flex-direction:column;gap:12px;
+}
+.tag-row{display:flex;align-items:center;gap:8px}
+.tag{
+  font-family:'Press Start 2P','Galmuri11',monospace;font-size:9px;letter-spacing:.06em;
+  color:var(--ink);background:var(--gold);border:3px solid var(--ink);padding:5px 7px;line-height:1;
+}
+.tag.red{background:var(--red);color:var(--white)}
+.tag.green{background:var(--green);color:var(--ink)}
+.tag.blue{background:var(--blue);color:var(--ink)}
+.tag-sub{font-size:13px;color:var(--mute)}
+
+/* ---------- dialog ---------- */
+.dlg{
+  position:relative;border:4px solid var(--ink);background:var(--deep);
+  padding:16px 13px 13px;
+  box-shadow:inset 0 0 0 2px #34507a, inset 0 0 0 3px var(--deep);
+}
+.dlg-name{
+  position:absolute;top:-13px;left:9px;padding:2px 8px;background:var(--red);color:var(--white);
+  font-size:12px;line-height:1.3;border:3px solid var(--ink);letter-spacing:.04em;
+}
+.dlg-text{margin:0;font-size:15.5px;line-height:1.65;word-break:keep-all}
+.cursor{display:inline-block;margin-left:3px;color:var(--gold);animation:blink 1.1s steps(2,start) infinite;font-size:11px;vertical-align:2px}
+
+/* ---------- intro ---------- */
+.arts{display:flex;align-items:flex-end;justify-content:center;gap:10px;padding:6px 0 2px}
+.art{display:block;image-rendering:pixelated}
+.art.santa{width:124px;height:124px}
+.mini-gift{position:relative;width:54px;height:50px;margin-bottom:4px;animation:bob 2.6s ease-in-out infinite}
+.mini-gift::before{
+  content:"";position:absolute;left:7px;right:7px;top:0;height:15px;
+  background:var(--gold);border:3px solid var(--ink);border-bottom:0;
+}
+.mini-gift::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:34px;
+  background:var(--red);border:3px solid var(--ink);box-shadow:inset 0 0 0 3px var(--red-d);
+}
+.mini-gift i{
+  position:absolute;left:50%;top:-9px;transform:translateX(-50%);
+  width:12px;height:44px;background:var(--gold);border:3px solid var(--ink);z-index:2;
+}
+
+/* ---------- buttons ---------- */
+.btn{
+  font-family:'Galmuri11',monospace;font-size:16px;letter-spacing:.02em;
+  display:block;width:100%;padding:14px 16px;cursor:pointer;border-radius:0;
+  color:var(--ink);background:var(--gold);border:4px solid var(--ink);
+  box-shadow:inset 0 4px 0 rgba(255,255,255,.5), inset 0 -4px 0 rgba(0,0,0,.18), 0 6px 0 #7a4c05;
+  transition:transform .07s ease, box-shadow .07s ease;
+}
+.btn:active{transform:translateY(4px);box-shadow:inset 0 4px 0 rgba(255,255,255,.4), 0 2px 0 #7a4c05}
+.btn.ghost{
+  color:var(--white);background:var(--card2);
+  box-shadow:inset 0 4px 0 rgba(255,255,255,.1), inset 0 0 0 2px #3b5378, 0 6px 0 rgba(0,0,0,.55);
+}
+.btn.ghost:active{box-shadow:inset 0 0 0 2px #3b5378, 0 2px 0 rgba(0,0,0,.55)}
+.tiny{margin:0;text-align:center;font-size:12px;color:var(--mute)}
+
+/* ---------- quiz options ---------- */
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{
+  display:flex;align-items:center;gap:11px;width:100%;padding:13px 14px;
+  font-family:'Galmuri11',monospace;font-size:17px;color:var(--white);text-align:left;cursor:pointer;
+  background:var(--card2);border:4px solid var(--ink);border-radius:0;
+  box-shadow:inset 0 0 0 2px #3b5378, 0 5px 0 rgba(0,0,0,.5);
+  transition:transform .07s ease, background .2s ease, box-shadow .2s ease;
+}
+.opt .num{font-family:'Press Start 2P','Galmuri11',monospace;font-size:11px;color:var(--gold);min-width:20px}
+.opt:active{transform:translateY(3px);box-shadow:inset 0 0 0 2px #3b5378, 0 2px 0 rgba(0,0,0,.5)}
+.opt.correct{background:#14532d;box-shadow:inset 0 0 0 3px var(--green), 0 5px 0 rgba(0,0,0,.5)}
+.opt.correct .num{color:var(--white)}
+.opt.wrong{background:#4a1024;box-shadow:inset 0 0 0 3px var(--red), 0 5px 0 rgba(0,0,0,.5);animation:shake .42s ease}
+.opt:disabled{cursor:default;opacity:.85}
+
+.msg{min-height:1.4em;margin:0;font-size:14px;line-height:1.6;color:var(--gold-l);word-break:keep-all;white-space:pre-line}
+.msg.bad{color:#fda4af}
+
+/* ---------- tree ---------- */
+.tree-box{position:relative;width:100%;max-width:290px;margin:2px auto 0;aspect-ratio:1/1}
+.art.tree{width:100%;height:100%}
+.bulb{
+  position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);
+  width:30px;height:40px;padding:0;border:0;background:none;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;
+}
+.bulb i{
+  position:relative;display:block;width:26px;height:26px;background:var(--cd);
+  clip-path:polygon(30% 0%,70% 0%,70% 8%,92% 8%,92% 30%,100% 30%,100% 70%,92% 70%,92% 92%,70% 92%,70% 100%,30% 100%,30% 92%,8% 92%,8% 70%,0% 70%,0% 30%,8% 30%,8% 8%,30% 8%);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.12), inset 0 0 0 5px rgba(0,0,0,.28);
+  transition:background .18s ease;
+}
+.bulb i::before{
+  content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:4px;height:9px;background:rgba(255,255,255,.38);box-shadow:0 0 6px rgba(255,255,255,.45);
+}
+.bulb::after{
+  content:"";display:block;width:10px;height:7px;margin-top:1px;
+  background:var(--steel);border:2px solid var(--ink);border-top:0;
+}
+.bulb.on{filter:drop-shadow(0 0 8px var(--c))}
+.bulb.on i{
+  background:var(--c);animation:bulbOn .42s ease;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.6), inset 0 0 0 5px rgba(0,0,0,.12);
+}
+.bulb[data-c="red"]{--c:#ff4d6d;--cd:#38131f}
+.bulb[data-c="yellow"]{--c:#ffd93d;--cd:#3a2f0c}
+.bulb[data-c="green"]{--c:#4ade80;--cd:#12301e}
+.bulb[data-c="blue"]{--c:#60a5fa;--cd:#13243d}
+.counter{
+  margin:0;text-align:center;font-family:'Press Start 2P','Galmuri11',monospace;
+  font-size:10px;letter-spacing:.08em;color:var(--mute);
+}
+
+/* ---------- vault ---------- */
+.vault{position:relative;width:168px;height:168px;margin:4px auto 0;perspective:620px}
+.vault-inner{
+  position:absolute;inset:0;border:4px solid var(--ink);
+  background:radial-gradient(circle at 50% 48%, #fff8d6 0%, #fbbf24 34%, #b45309 70%, #4a1d06 100%);
+  opacity:.12;transition:opacity .55s ease;
+}
+.vault-door{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  transform-origin:left center;transition:transform .85s cubic-bezier(.45,0,.2,1);
+  background:linear-gradient(#3d5273,#22314a);border:4px solid var(--ink);
+  box-shadow:inset 0 0 0 6px #4e6a94, inset 0 0 0 10px #1b2740, inset 0 0 0 12px #56719b;
+}
+.vault.open .vault-door{transform:rotateY(-112deg)}
+.vault.open .vault-inner{opacity:1}
+.dial{
+  position:relative;width:76px;height:76px;background:#5b7397;border:4px solid var(--ink);
+  box-shadow:inset 0 0 0 3px #93aed2, inset 0 0 0 8px #2b3d59;
+  transition:transform .8s cubic-bezier(.34,1.4,.64,1);
+}
+.dial::before,.dial::after{content:"";position:absolute;background:var(--gold);border:2px solid var(--ink)}
+.dial::before{width:8px;height:54px;left:50%;top:50%;transform:translate(-50%,-50%)}
+.dial::after{height:8px;width:54px;left:50%;top:50%;transform:translate(-50%,-50%)}
+.vault.open .dial{transform:rotate(90deg)}
+
+.code{display:flex;justify-content:center;gap:8px}
+.code span{
+  width:46px;height:58px;display:flex;align-items:center;justify-content:center;
+  font-family:'Press Start 2P','Galmuri11',monospace;font-size:20px;color:#3f5478;
+  background:var(--deep);border:4px solid var(--ink);box-shadow:inset 0 0 0 2px #2b3e5c;
+  transition:color .15s ease;
+}
+.code span.filled{color:var(--white)}
+.code.shake{animation:shake .42s ease}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:290px;width:100%;margin:0 auto}
+.key{
+  font-family:'Press Start 2P','Galmuri11',monospace;font-size:15px;color:var(--white);
+  padding:15px 0;cursor:pointer;border:4px solid var(--ink);border-radius:0;background:#22314a;
+  box-shadow:inset 0 0 0 2px #3d5478, 0 5px 0 rgba(0,0,0,.55);
+  transition:transform .07s ease, box-shadow .07s ease;
+}
+.key:active{transform:translateY(3px);box-shadow:inset 0 0 0 2px #3d5478, 0 2px 0 rgba(0,0,0,.55)}
+.key.del{font-family:'Galmuri11',monospace;font-size:14px;color:var(--mute)}
+.key.go{font-family:'Galmuri11',monospace;font-size:15px;color:var(--ink);background:var(--gold);box-shadow:inset 0 4px 0 rgba(255,255,255,.45), 0 5px 0 #7a4c05}
+.key.go:active{box-shadow:inset 0 4px 0 rgba(255,255,255,.35), 0 2px 0 #7a4c05}
+
+.hint-btn{
+  font-family:'Galmuri11',monospace;font-size:13px;color:var(--gold-l);background:none;cursor:pointer;
+  border:3px dashed #3b5378;padding:9px 12px;width:100%;
+}
+.hint-box{
+  margin:0;padding:11px 13px;font-size:14px;line-height:1.55;color:var(--gold-l);
+  background:#231a06;border:3px solid var(--gold-d);word-break:keep-all;
+}
+
+/* ---------- stage 3: cipher story ---------- */
+.cipher-card{
+  background:var(--deep);border:4px solid var(--ink);padding:16px 12px;text-align:center;
+  box-shadow:inset 0 0 0 2px #2b3e5c;
+}
+.cipher-step{font-size:11px;color:var(--gold);letter-spacing:.08em;margin-bottom:6px}
+.cipher-code{
+  font-family:'Press Start 2P','Galmuri11',monospace;font-size:28px;line-height:1.4;
+  color:var(--white);text-shadow:0 3px 0 rgba(0,0,0,.6);margin:4px 0 8px;
+}
+.cipher-sub{margin:0;font-size:13px;line-height:1.55;color:var(--mute);word-break:keep-all}
+.cipher-form{display:flex;gap:8px;width:100%}
+.cipher-input{
+  flex:1;min-width:0;font-family:'Galmuri11',monospace;font-size:16px;color:var(--white);
+  background:var(--deep);border:4px solid var(--ink);padding:12px 12px;border-radius:0;
+  box-shadow:inset 0 0 0 2px #2b3e5c;outline:none;
+}
+.cipher-input:focus{box-shadow:inset 0 0 0 2px var(--gold)}
+.cipher-input::placeholder{color:#5e7496}
+.cipher-go{
+  font-family:'Galmuri11',monospace;font-size:15px;color:var(--ink);background:var(--gold);
+  border:4px solid var(--ink);padding:0 16px;cursor:pointer;flex-shrink:0;
+  box-shadow:inset 0 4px 0 rgba(255,255,255,.45), 0 4px 0 #7a4c05;
+}
+.cipher-go:active{transform:translateY(2px);box-shadow:inset 0 4px 0 rgba(255,255,255,.35), 0 2px 0 #7a4c05}
+.cipher-story{display:flex;flex-direction:column;gap:6px}
+.story-line{
+  padding:9px 11px;font-size:13.5px;line-height:1.5;color:#526789;
+  background:#111b2e;border:3px solid var(--ink);word-break:keep-all;
+  transition:color .25s ease, background .25s ease, border-color .25s ease;
+}
+.story-line.on{color:var(--white);background:#162d20;border-color:var(--green-d)}
+
+/* ---------- clear ---------- */
+.clear-kicker{
+  margin:0;text-align:center;font-family:'Press Start 2P','Galmuri11',monospace;
+  font-size:13px;letter-spacing:.1em;color:var(--gold);
+  text-shadow:0 3px 0 #7a4c05, 0 0 14px rgba(251,191,36,.45);line-height:1.7;
+}
+.gift-wrap{position:relative;width:100%;max-width:210px;margin:0 auto;display:flex;justify-content:center}
+.art.gift{width:100%;max-width:176px;aspect-ratio:1/1}
+.spark{position:absolute;width:6px;height:6px;background:var(--gold-l);box-shadow:0 0 8px var(--gold);animation:twinkle 1.8s ease-in-out infinite}
+.sp1{left:8%;top:14%;animation-delay:.1s}
+.sp2{right:10%;top:8%;animation-delay:.6s}
+.sp3{left:22%;top:2%;animation-delay:1.1s}
+.sp4{right:20%;top:26%;animation-delay:1.5s}
+.clear-title{
+  margin:0;text-align:center;font-size:21px;line-height:1.4;letter-spacing:.01em;
+  color:var(--white);text-shadow:0 3px 0 rgba(0,0,0,.5);
+}
+.letter{
+  border:4px solid var(--ink);background:#f8fafc;color:#1b2233;padding:14px;
+  box-shadow:inset 0 0 0 3px #dbe3ee;
+}
+.letter-top{font-size:14px;color:var(--red-d);margin-bottom:8px}
+.letter p{margin:0 0 8px;font-size:14.5px;line-height:1.75;color:#232c3d;word-break:keep-all}
+.letter p:last-child{margin-bottom:0}
+.edit-note{
+  margin:6px 0 0!important;font-size:11.5px!important;color:#8494ad!important;
+  border-top:2px dashed #c9d4e3;padding-top:6px;
+}
+.giftbox-info{
+  border:4px solid var(--ink);background:linear-gradient(#20180a,#171006);padding:13px;
+  box-shadow:inset 0 0 0 2px var(--gold-d);
+}
+.gi-head{
+  font-family:'Press Start 2P','Galmuri11',monospace;font-size:9.5px;letter-spacing:.06em;
+  color:var(--gold);margin-bottom:9px;line-height:1.6;
+}
+.gi-main{
+  margin:0 0 10px;font-size:16px;line-height:1.6;color:var(--white);
+  background:#2a1f08;border-left:5px solid var(--gold);padding:10px 11px;word-break:keep-all;
+}
+.gi-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.gi-list li{font-size:13.5px;line-height:1.5;color:#e7d9b8;display:flex;gap:8px;align-items:baseline}
+.gi-list li span{
+  flex:none;font-size:12px;color:var(--ink);background:var(--gold-l);
+  border:2px solid var(--gold-d);padding:1px 6px;
+}
+.foot{margin:2px 0 0;text-align:center;font-size:11px;color:#5b6b87;letter-spacing:.04em}
+
+/* ---------- reward overlay ---------- */
+.reward{
+  position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;
+  background:rgba(4,7,14,.82);animation:fadeIn .22s ease;overflow:auto;
+}
+.reward-card{
+  width:100%;max-width:300px;text-align:center;padding:22px 18px 18px;
+  background:var(--card);border:4px solid var(--ink);
+  box-shadow:inset 0 0 0 3px var(--gold-d), 0 10px 0 rgba(0,0,0,.5);
+  animation:pop .34s cubic-bezier(.34,1.56,.64,1) both;
+}
+.reward-ico{font-size:30px;line-height:1;margin-bottom:8px}
+.reward-label{font-size:13px;color:var(--gold-l);margin-bottom:6px}
+.reward-num{
+  font-family:'Press Start 2P','Galmuri11',monospace;font-size:36px;line-height:1.2;
+  color:var(--white);text-shadow:0 5px 0 #7a4c05, 0 0 18px rgba(251,191,36,.5);
+  margin:6px 0 6px;letter-spacing:.04em;
+}
+.reward-sub{margin:0 0 16px;font-size:12.5px;color:var(--mute);line-height:1.5}
+
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.82)}60%{opacity:1;transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes bulbOn{0%{transform:scale(1)}45%{transform:scale(1.4)}100%{transform:scale(1)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes flashOut{0%{opacity:.75}100%{opacity:0}}
+
+@media (max-width:340px){
+  body{font-size:14px}
+  .dlg-text{font-size:14.5px}
+  .opt{font-size:15.5px}
+  .code span{width:40px;height:52px;font-size:17px}
+  .lock-ico{width:26px;height:26px}
+  .lock .chip{font-size:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s!important;animation-iteration-count:1!important}
+  .screen{animation:none}
+}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="flash" aria-hidden="true"></div>
+
+<div class="wrap">
+
+  <header class="hud">
+    <div class="hud-top">
+      <span class="hud-tag">X-MAS ESCAPE</span>
+      <span class="hud-stage" id="hudStage">READY</span>
+    </div>
+    <div class="bar">
+      <div class="lock" id="lock1">
+        <svg class="lock-ico" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+          <g class="shackle"><rect x="5" y="0" width="6" height="2"/><rect x="4" y="2" width="2" height="3"/><rect x="10" y="2" width="2" height="3"/></g>
+          <rect x="2" y="5" width="12" height="10"/>
+          <rect x="7" y="8" width="2" height="4" fill="#0d1424"/>
+        </svg>
+        <span class="lock-num">1</span>
+        <span class="chip" id="chip1">?</span>
+      </div>
+      <div class="seg" id="seg1"></div>
+      <div class="lock" id="lock2">
+        <svg class="lock-ico" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+          <g class="shackle"><rect x="5" y="0" width="6" height="2"/><rect x="4" y="2" width="2" height="3"/><rect x="10" y="2" width="2" height="3"/></g>
+          <rect x="2" y="5" width="12" height="10"/>
+          <rect x="7" y="8" width="2" height="4" fill="#0d1424"/>
+        </svg>
+        <span class="lock-num">2</span>
+        <span class="chip" id="chip2">?</span>
+      </div>
+      <div class="seg" id="seg2"></div>
+      <div class="lock" id="lock3">
+        <svg class="lock-ico" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+          <g class="shackle"><rect x="5" y="0" width="6" height="2"/><rect x="4" y="2" width="2" height="3"/><rect x="10" y="2" width="2" height="3"/></g>
+          <rect x="2" y="5" width="12" height="10"/>
+          <rect x="7" y="8" width="2" height="4" fill="#0d1424"/>
+        </svg>
+        <span class="lock-num">3</span>
+        <span class="chip" id="chip3">?</span>
+      </div>
+      <div class="seg" id="seg3"></div>
+      <div class="lock" id="lock4">
+        <svg class="lock-ico" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+          <g class="shackle"><rect x="5" y="0" width="6" height="2"/><rect x="4" y="2" width="2" height="3"/><rect x="10" y="2" width="2" height="3"/></g>
+          <rect x="2" y="5" width="12" height="10"/>
+          <rect x="7" y="8" width="2" height="4" fill="#0d1424"/>
+        </svg>
+        <span class="lock-num">4</span>
+        <span class="chip" id="chip4">?</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- INTRO -->
+  <section class="screen" id="screen-intro">
+    <div class="panel">
+      <div class="arts">
+        <canvas id="santaArt" class="art santa" role="img" aria-label="픽셀 산타"></canvas>
+        <div class="mini-gift" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="dlg">
+        <div class="dlg-name">산타 수진</div>
+        <p class="dlg-text">크리스마스 선물을 얻으려면 4개의 자물쇠를 풀어야 해!<span class="cursor">▼</span></p>
+      </div>
+      <button class="btn" id="startBtn">START ▶</button>
+      <p class="tiny">4단계 · 4분이면 충분해</p>
+    </div>
+  </section>
+
+  <!-- STAGE 1 -->
+  <section class="screen" id="screen-1" hidden>
+    <div class="panel">
+      <div class="tag-row"><span class="tag red">STAGE 1</span><span class="tag-sub">추억 퀴즈</span></div>
+      <div class="dlg">
+        <div class="dlg-name">산타 수진</div>
+        <p class="dlg-text">우리가 함께 사격했을 때 내가 쏜 총 점수는?</p>
+      </div>
+      <div class="opts" id="opts1">
+        <button class="opt" data-ok="0"><span class="num">1</span>420</button>
+        <button class="opt" data-ok="1"><span class="num">2</span>450</button>
+        <button class="opt" data-ok="0"><span class="num">3</span>460</button>
+      </div>
+      <p class="msg" id="msg1" role="status"></p>
+    </div>
+  </section>
+
+  <!-- STAGE 2 -->
+  <section class="screen" id="screen-2" hidden>
+    <div class="panel">
+      <div class="tag-row"><span class="tag red">STAGE 2</span><span class="tag-sub">마음 퀴즈</span></div>
+      <div class="dlg">
+        <div class="dlg-name">산타 수진</div>
+        <p class="dlg-text">내가 오빠를 좋아하는 이유는?</p>
+      </div>
+      <div class="opts" id="opts2">
+        <button class="opt" data-love="1"><span class="num">1</span>잘생겨서</button>
+        <button class="opt" data-love="1"><span class="num">2</span>웃는게 예뻐서</button>
+        <button class="opt" data-love="1"><span class="num">3</span>멋있는 사람이라</button>
+      </div>
+      <p class="msg" id="msg2" role="status"></p>
+    </div>
+  </section>
+
+  <!-- STAGE 3 -->
+  <section class="screen" id="screen-3" hidden>
+    <div class="panel">
+      <div class="tag-row"><span class="tag green">STAGE 3</span><span class="tag-sub">비밀 암호 해독</span></div>
+      <div class="dlg">
+        <div class="dlg-name">산타 수진</div>
+        <p class="dlg-text" id="cipherDlg">우리만의 비밀 암호 3개를 풀면 숨겨둔 이야기가 완성돼!</p>
+      </div>
+      <div class="cipher-card" id="cipherCard">
+        <div class="cipher-step" id="cipherStep">CIPHER 1 / 3</div>
+        <div class="cipher-code" id="cipherCode">4 ☀️</div>
+        <p class="cipher-sub" id="cipherSub">힌트 1 · 내가 오빠한테 자주 쓰는 비밀 암호 (3글자)</p>
+      </div>
+      <form class="cipher-form" id="cipherForm">
+        <input class="cipher-input" id="cipherInput" type="text" placeholder="정답을 입력해 줘!" autocomplete="off">
+        <button class="cipher-go" type="submit">확인</button>
+      </form>
+      <div class="cipher-story" id="cipherStory">
+        <div class="story-line" id="sline1">🔒 첫 번째 암호를 풀면 열려요</div>
+        <div class="story-line" id="sline2">🔒 두 번째 암호를 풀면 열려요</div>
+        <div class="story-line" id="sline3">🔒 세 번째 암호를 풀면 열려요</div>
+      </div>
+      <p class="msg" id="msg3" role="status"></p>
+    </div>
+  </section>
+
+  <!-- STAGE 4 -->
+  <section class="screen" id="screen-4" hidden>
+    <div class="panel">
+      <div class="tag-row"><span class="tag blue">STAGE 4</span><span class="tag-sub">최종 금고</span></div>
+      <div class="vault" id="vault">
+        <div class="vault-inner"></div>
+        <div class="vault-door"><div class="dial"></div></div>
+      </div>
+      <div class="code" id="code" aria-label="입력한 암호">
+        <span>_</span><span>_</span><span>_</span><span>_</span>
+      </div>
+      <div class="pad" id="pad">
+        <button class="key" data-d="1">1</button>
+        <button class="key" data-d="2">2</button>
+        <button class="key" data-d="3">3</button>
+        <button class="key" data-d="4">4</button>
+        <button class="key" data-d="5">5</button>
+        <button class="key" data-d="6">6</button>
+        <button class="key" data-d="7">7</button>
+        <button class="key" data-d="8">8</button>
+        <button class="key" data-d="9">9</button>
+        <button class="key del" data-act="del">지움</button>
+        <button class="key" data-d="0">0</button>
+        <button class="key go" data-act="go">열기</button>
+      </div>
+      <button class="hint-btn" id="hintBtn" aria-expanded="false">💡 힌트 보기</button>
+      <p class="hint-box" id="hintBox" hidden>모은 두 열쇠 숫자를 순서대로 이어 붙이면 4자리! 그게 바로 크리스마스 날짜야 🎄</p>
+      <p class="msg" id="msg4" role="status"></p>
+    </div>
+  </section>
+
+  <!-- CLEAR -->
+  <section class="screen" id="screen-clear" hidden>
+    <div class="panel">
+      <p class="clear-kicker">MERRY<br>CHRISTMAS</p>
+      <div class="gift-wrap">
+        <canvas id="giftArt" class="art gift" aria-hidden="true"></canvas>
+        <span class="spark sp1"></span>
+        <span class="spark sp2"></span>
+        <span class="spark sp3"></span>
+        <span class="spark sp4"></span>
+      </div>
+      <h1 class="clear-title">짜잔! 옷 선물 획득 🧶</h1>
+
+      <div class="letter">
+        <div class="letter-top">💌 호빈에게</div>
+        <p>메리크리스마스 오빠 🎄<br>
+        오빠를 알게 된 이후부터 덕분에 많이 웃고<br>
+        행복한 나날들을 보내고 있어<br>
+        나랑 같이 웃어줘서 고마워!<br>
+        자 그럼 이 퀴즈들을 다 풀었다면 선물을<br>
+        받을 자격이 충분하군 🤎</p>
+      </div>
+
+      <div class="giftbox-info">
+        <div class="gi-head">🧶 오늘의 서프라이즈 선물</div>
+        <p class="gi-main">자, 오빠 맘에 들진 모르겠지만 준비해 봤어!<br>실물로 이제 갖다줄게 잠시만 ㅎㅎ</p>
+        <ul class="gi-list">
+          <li><span>소원권 1매 · 추가 선물</span> 이루고 싶은 소원하나,<br>언제든지 들어줄게 !</li>
+        </ul>
+      </div>
+
+      <button class="btn ghost" id="againBtn">처음부터 다시 하기</button>
+    </div>
+    <p class="foot">retro pixel escape</p>
+  </section>
+
+</div>
+
+<!-- REWARD -->
+<div class="reward" id="reward" hidden>
+  <div class="reward-card">
+    <div class="reward-ico" id="rewardIco">🔑</div>
+    <div class="reward-label" id="rewardLabel">열쇠 숫자 획득!</div>
+    <div class="reward-num" id="rewardNum">12</div>
+    <p class="reward-sub" id="rewardSub" hidden></p>
+    <button class="btn" id="rewardBtn">다음 ▶</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------------- pixel art ---------------- */
+  var SANTA = [
+    '........WW......',
+    '.......RRW......',
+    '......RRRR......',
+    '.....RRRRR......',
+    '...WWWWWWWWW....',
+    '...WSSSSSSSSW...',
+    '...WSSKSSKSSW...',
+    '...WSSSPPSSSW...',
+    '...WWWWWWWWWW...',
+    '....WWWWWWWW....',
+    '.....WWWWWW.....',
+    '...RRRRRRRRRR...',
+    '...RWRRRRRRWR...',
+    '...RRKKGGKKRR...',
+    '...RRRRRRRRRR...',
+    '..WWWWWWWWWWWW..'
+  ];
+  var SANTA_PAL = {R:'#e11d48', W:'#f8fafc', S:'#f4c49b', P:'#e8798b', K:'#1a2236', G:'#fbbf24'};
+
+  var TREE = [
+    '.......SS.......',
+    '......SSSS......',
+    '......TTTT......',
+    '.....TTTTTT.....',
+    '....TTgTTTTT....',
+    '...TTTTTTTTTT...',
+    '..TTTTTTTTTTTT..',
+    '.TTTTgTTTTTTTTT.',
+    'TTTTTTTTTTTTTTTT',
+    '....TTTTTTTT....',
+    '...TTgTTTTTTT...',
+    '..TTTTTTgTTTTT..',
+    '.TTTTTTTTTTgTTT.',
+    'TTTTTTTTTTTTTTTT',
+    '......NNNN......',
+    '......NNNN......'
+  ];
+  var TREE_PAL = {T:'#166534', g:'#22c55e', N:'#7c4a2d', S:'#fbbf24'};
+
+  var KNIT = [
+    '................',
+    '....KKKKKKKK....',
+    '...KBBNNNNBBK...',
+    '..KBBBBBBBBBBK..',
+    '.KBBbBBBBBBbBBK.',
+    'KBBbBBBBBBBBbBBK',
+    'KBBKBBBBPBBBKBBK',
+    'KBBKBBBBBBBBKBBK',
+    'KnnKBBBBBBBBKnnK',
+    '.KK.KBBBBBBK.KK.',
+    '....KBBBBBBK....',
+    '....KBBBBBBK....',
+    '....KBBBBBBK....',
+    '....KNNNNNNK....',
+    '....KKKKKKKK....',
+    '................'
+  ];
+  var KNIT_PAL = {B:'#5b8fd9', b:'#8bb8f0', N:'#355d99', n:'#355d99', P:'#fde68a', K:'#0b1220'};
+
+  function paint(canvas, rows, pal){
+    if(!canvas) return;
+    var w = rows[0].length, h = rows.length;
+    canvas.width = w;
+    canvas.height = h;
+    var c = canvas.getContext('2d');
+    c.clearRect(0, 0, w, h);
+    for(var y = 0; y < h; y++){
+      var row = rows[y];
+      for(var x = 0; x < w; x++){
+        var k = row.charAt(x);
+        if(k === '.' || k === ' ') continue;
+        c.fillStyle = pal[k] || '#ffffff';
+        c.fillRect(x, y, 1, 1);
+      }
+    }
+  }
+
+  /* ---------------- sky: stars, snow, confetti ---------------- */
+  var cv = document.getElementById('snow');
+  var cx = cv.getContext('2d');
+  var W = 0, H = 0, stars = [], flakes = [], confetti = [], lastT = 0;
+
+  function rand(a, b){ return a + Math.random() * (b - a); }
+
+  function layout(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    cv.style.width = W + 'px';
+    cv.style.height = H + 'px';
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx.imageSmoothingEnabled = false;
+    makeStars();
+    makeFlakes();
+  }
+
+  function makeStars(){
+    stars = [];
+    var n = reduceMotion ? 22 : 46;
+    for(var i = 0; i < n; i++){
+      stars.push({
+        x: Math.round(rand(0, W)), y: Math.round(rand(0, H * 0.72)),
+        s: Math.random() < .3 ? 3 : 2, ph: rand(0, 6.28), sp: rand(.5, 1.6)
+      });
+    }
+  }
+
+  function makeFlakes(){
+    flakes = [];
+    var base = Math.round(W * H / 8200);
+    var n = reduceMotion ? 14 : Math.max(26, Math.min(78, base));
+    for(var i = 0; i < n; i++){
+      flakes.push({
+        x: rand(0, W), y: rand(0, H),
+        s: Math.random() < .25 ? 4 : (Math.random() < .5 ? 3 : 2),
+        vy: rand(16, 46), vx: rand(-9, 9), ph: rand(0, 6.28), sw: rand(.3, 1.1),
+        a: rand(.45, .95), gold: Math.random() < .12
+      });
+    }
+  }
+
+  function burst(){
+    var ox = W / 2, oy = H * 0.36;
+    var cols = ['#fbbf24', '#e11d48', '#22c55e', '#f8fafc', '#60a5fa'];
+    for(var i = 0; i < 90; i++){
+      confetti.push({
+        x: ox + rand(-40, 40), y: oy + rand(-30, 30),
+        w: Math.random() < .4 ? 6 : 4, h: Math.random() < .4 ? 6 : 4,
+        vx: rand(-170, 170), vy: rand(-320, -90),
+        g: rand(280, 460), life: 0,
+        col: cols[Math.floor(Math.random() * cols.length)]
+      });
+    }
+  }
+
+  function frame(t){
+    var dt = Math.min(0.05, (t - lastT) / 1000 || 0);
+    lastT = t;
+    cx.clearRect(0, 0, W, H);
+
+    for(var i = 0; i < stars.length; i++){
+      var st = stars[i];
+      var a = reduceMotion ? .55 : .35 + .45 * (0.5 + 0.5 * Math.sin(t / 900 * st.sp + st.ph));
+      cx.globalAlpha = a;
+      cx.fillStyle = '#dbeafe';
+      cx.fillRect(st.x, st.y, st.s, st.s);
+    }
+    cx.globalAlpha = 1;
+
+    for(var j = 0; j < flakes.length; j++){
+      var f = flakes[j];
+      f.y += f.vy * dt;
+      f.x += (reduceMotion ? 0 : Math.sin((t / 1000) * f.sw + f.ph) * 12) * dt + f.vx * dt;
+      if(f.y > H + 6){ f.y = -6; f.x = rand(0, W); }
+      if(f.x < -6) f.x = W + 6;
+      if(f.x > W + 6) f.x = -6;
+      cx.globalAlpha = f.a;
+      cx.fillStyle = f.gold ? '#fde68a' : '#e8f1ff';
+      cx.fillRect(Math.round(f.x), Math.round(f.y), f.s, f.s);
+    }
+    cx.globalAlpha = 1;
+
+    for(var k = confetti.length - 1; k >= 0; k--){
+      var p = confetti[k];
+      p.life += dt;
+      p.vy += p.g * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      if(p.y > H + 30 || p.life > 6){ confetti.splice(k, 1); continue; }
+      cx.globalAlpha = Math.max(0, 1 - p.life / 5);
+      cx.fillStyle = p.col;
+      cx.fillRect(Math.round(p.x), Math.round(p.y), p.w, p.h);
+    }
+    cx.globalAlpha = 1;
+
+    requestAnimationFrame(frame);
+  }
+
+  layout();
+  window.addEventListener('resize', function(){
+    clearTimeout(layout._t);
+    layout._t = setTimeout(layout, 180);
+  });
+  requestAnimationFrame(function(t){ lastT = t; frame(t); });
+
+  /* ---------------- tiny chiptune ---------------- */
+  var actx = null;
+  function beep(freq, dur, type, vol){
+    try{
+      if(typeof AudioContext === 'undefined') return;
+      if(!actx) actx = new AudioContext();
+      if(actx.state === 'suspended') actx.resume();
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = type || 'square';
+      o.frequency.value = freq;
+      var t0 = actx.currentTime;
+      g.gain.setValueAtTime(vol || 0.035, t0);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.08));
+      o.connect(g);
+      g.connect(actx.destination);
+      o.start(t0);
+      o.stop(t0 + (dur || 0.08) + 0.02);
+    }catch(e){ /* silent */ }
+  }
+
+  /* ---------------- screen helpers ---------------- */
+  var STAGES = ['intro', '1', '2', '3', '4', 'clear'];
+  var STAGE_LABEL = {
+    intro: 'READY',
+    '1': 'STAGE 1 / 4',
+    '2': 'STAGE 2 / 4',
+    '3': 'STAGE 3 / 4',
+    '4': 'STAGE 4 / 4',
+    clear: 'CLEAR'
+  };
+  var hudStage = document.getElementById('hudStage');
+  var flash = document.getElementById('flash');
+
+  function show(name){
+    for(var i = 0; i < STAGES.length; i++){
+      var el = document.getElementById('screen-' + STAGES[i]);
+      if(el) el.hidden = (STAGES[i] !== name);
+    }
+    hudStage.textContent = STAGE_LABEL[name] || '';
+    window.scrollTo(0, 0);
+  }
+
+  function doFlash(){
+    flash.classList.remove('fire');
+    void flash.offsetWidth;
+    flash.classList.add('fire');
+  }
+
+  function setLock(n, on){
+    var el = document.getElementById('lock' + n);
+    if(el) el.classList.toggle('on', on);
+    if(n < 4){
+      var seg = document.getElementById('seg' + n);
+      if(seg) seg.classList.toggle('on', on);
+    }
+    if(on) doFlash();
+  }
+
+  function setChip(n, txt){
+    var el = document.getElementById('chip' + n);
+    if(el) el.textContent = txt;
+  }
+
+  /* reward overlay */
+  var reward = document.getElementById('reward');
+  var rewardIco = document.getElementById('rewardIco');
+  var rewardLabel = document.getElementById('rewardLabel');
+  var rewardNum = document.getElementById('rewardNum');
+  var rewardSub = document.getElementById('rewardSub');
+  var rewardBtn = document.getElementById('rewardBtn');
+  var rewardCb = null;
+
+  function showReward(ico, label, num, sub, btnText, cb){
+    rewardIco.textContent = ico;
+    rewardLabel.textContent = label;
+    rewardNum.textContent = num;
+    if(sub){ rewardSub.textContent = sub; rewardSub.hidden = false; }
+    else{ rewardSub.textContent = ''; rewardSub.hidden = true; }
+    rewardBtn.textContent = btnText;
+    rewardCb = cb || null;
+    reward.hidden = false;
+  }
+
+  rewardBtn.addEventListener('click', function(){
+    reward.hidden = true;
+    var cb = rewardCb;
+    rewardCb = null;
+    beep(680, 0.06);
+    if(cb) cb();
+  });
+
+  /* ---------------- stage 1: 사격 점수 ---------------- */
+  var opts1 = document.getElementById('opts1');
+  var msg1 = document.getElementById('msg1');
+  var stage1Done = false;
+  var wrongIdx = 0;
+  var wrongLines = [
+    '삐빅— 오답! 그 점수는 루돌프가 쏜 거야 ㅋㅋ 다시!',
+    '앗, 아깝다! 세 자리 숫자야. 한 번 더 골라 봐 🎯',
+    '땡! 그건 내 점수가 아니야… 두 번째를 다시 볼까?'
+  ];
+
+  function resetStage1(){
+    stage1Done = false;
+    wrongIdx = 0;
+    msg1.textContent = '';
+    msg1.classList.remove('bad');
+    var os = opts1.querySelectorAll('.opt');
+    for(var i = 0; i < os.length; i++){
+      os[i].disabled = false;
+      os[i].classList.remove('correct', 'wrong');
+    }
+  }
+
+  opts1.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('.opt') : null;
+    if(!btn || stage1Done || btn.disabled) return;
+
+    if(btn.getAttribute('data-ok') === '1'){
+      stage1Done = true;
+      btn.classList.add('correct');
+      var os = opts1.querySelectorAll('.opt');
+      for(var i = 0; i < os.length; i++) os[i].disabled = true;
+      msg1.classList.remove('bad');
+      msg1.textContent = '정답! 450점 — 그날 내가 제일 잘 쐈지 ✨';
+      beep(880, 0.09);
+      setTimeout(function(){ beep(1320, 0.12); }, 110);
+      setLock(1, true);
+      setChip(1, '12');
+      setTimeout(function(){
+        showReward('🔑', '열쇠 숫자 획득!', '12', '첫 번째 자물쇠 해제!', '다음 ▶', function(){ show('2'); });
+      }, 620);
+    }else{
+      btn.classList.add('wrong');
+      msg1.classList.add('bad');
+      msg1.textContent = wrongLines[wrongIdx % wrongLines.length];
+      wrongIdx++;
+      beep(190, 0.14, 'sawtooth');
+      setTimeout(function(){ btn.classList.remove('wrong'); }, 460);
+    }
+  });
+
+  /* ---------------- stage 2: 좋아하는 이유 (무조건 통과) ---------------- */
+  var opts2 = document.getElementById('opts2');
+  var msg2 = document.getElementById('msg2');
+  var stage2Done = false;
+
+  function resetStage2(){
+    stage2Done = false;
+    msg2.textContent = '';
+    msg2.classList.remove('bad');
+    var os = opts2.querySelectorAll('.opt');
+    for(var i = 0; i < os.length; i++){
+      os[i].disabled = false;
+      os[i].classList.remove('correct', 'wrong');
+    }
+  }
+
+  opts2.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('.opt') : null;
+    if(!btn || stage2Done || btn.disabled) return;
+    stage2Done = true;
+
+    var os = opts2.querySelectorAll('.opt');
+    for(var i = 0; i < os.length; i++) os[i].disabled = true;
+
+    btn.classList.add('wrong');
+    beep(190, 0.14, 'sawtooth');
+
+    setTimeout(function(){
+      btn.classList.remove('wrong');
+      btn.classList.add('correct');
+      msg2.classList.remove('bad');
+      msg2.textContent = '땡~!\n오빠는 정말 모든 걸 갖춘 사람이라!\n그냥 오빠라서 좋아 ❤️';
+      beep(760, 0.09);
+      setTimeout(function(){ beep(1010, 0.09); }, 110);
+      setLock(2, true);
+      setChip(2, '25');
+      setTimeout(function(){
+        showReward('🔑', '열쇠 숫자 획득!', '25', '두 번째 자물쇠 해제!', '다음 ▶', function(){ show('3'); });
+      }, 2400);
+    }, 620);
+  });
+
+  /* ---------------- stage 3: 비밀 암호 해독 스토리 ---------------- */
+  var CIPHERS = [
+    {
+      code: '4 ☀️',
+      sub: '힌트 1 · 내가 오빠한테 자주 쓰는 비밀 암호 (3글자)',
+      answers: ['사랑해'],
+      okMsg: '맞아! 언제나 내 태양 같은 오빠 4☀️',
+      line: '☀️ 앞으로도 계속 4☀️ (사랑해)'
+    },
+    {
+      code: '486',
+      sub: '힌트 2 · 추억의 삐삐 암호! (3글자)',
+      answers: ['사랑해'],
+      okMsg: '딩동댕! 예전부터 지금까지 변치 않는 486 💛',
+      line: '📟 앞으로도 변함없이, 486 (사랑해)'
+    },
+    {
+      code: '우리가 진짜로 처음 본 날은?',
+      smallCode: true,
+      sub: '힌트 3 · 숫자 4자리로 입력해 줘! (예: 0101)',
+      answers: ['1106','11월6일','11월 6일','11월06일','11월 06일','11/06','11/6','11.06','11.6'],
+      okMsg: '정답! 우리가 처음 본 11월 6일, 그날부터 시작된 우리 ❤️',
+      line: '📅 우리가 진짜로 처음 본 11월 6일, 앞으로의 겨울도 함께해 줘 ❤️'
+    }
+  ];
+  var cipherStepEl = document.getElementById('cipherStep');
+  var cipherCodeEl = document.getElementById('cipherCode');
+  var cipherSubEl = document.getElementById('cipherSub');
+  var cipherCardEl = document.getElementById('cipherCard');
+  var cipherForm = document.getElementById('cipherForm');
+  var cipherInput = document.getElementById('cipherInput');
+  var slineEls = [
+    document.getElementById('sline1'),
+    document.getElementById('sline2'),
+    document.getElementById('sline3')
+  ];
+  var msg3 = document.getElementById('msg3');
+  var cipherIdx = 0;
+  var stage3Done = false;
+
+  function renderCipher(){
+    var c = CIPHERS[cipherIdx];
+    cipherStepEl.textContent = 'CIPHER ' + (cipherIdx + 1) + ' / ' + CIPHERS.length;
+    cipherCodeEl.textContent = c.code;
+    cipherCodeEl.style.fontSize = c.smallCode ? '18px' : '';
+    cipherSubEl.textContent = c.sub;
+    cipherInput.value = '';
+  }
+
+  function resetStage3(){
+    cipherIdx = 0;
+    stage3Done = false;
+    msg3.textContent = '';
+    msg3.classList.remove('bad');
+    cipherInput.disabled = false;
+    for(var i = 0; i < slineEls.length; i++){
+      slineEls[i].classList.remove('on');
+      slineEls[i].textContent = ['🔒 첫 번째 암호를 풀면 열려요', '🔒 두 번째 암호를 풀면 열려요', '🔒 세 번째 암호를 풀면 열려요'][i];
+    }
+    renderCipher();
+  }
+
+  cipherForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(stage3Done) return;
+    var val = cipherInput.value.trim().replace(/\s+/g, '');
+    if(!val){
+      msg3.classList.add('bad');
+      msg3.textContent = '암호 뜻을 입력해 줘!';
+      beep(200, 0.1, 'sawtooth');
+      return;
+    }
+    var cur = CIPHERS[cipherIdx];
+    var matched = false;
+    for(var i = 0; i < cur.answers.length; i++){
+      if(val === cur.answers[i].replace(/\s+/g, '')){ matched = true; break; }
+    }
+    if(matched){
+      slineEls[cipherIdx].classList.add('on');
+      slineEls[cipherIdx].textContent = cur.line;
+      msg3.classList.remove('bad');
+      msg3.textContent = cur.okMsg;
+      beep(660 + cipherIdx * 160, 0.1);
+      cipherIdx++;
+      if(cipherIdx >= CIPHERS.length){
+        cipherInput.disabled = true;
+        winStage3();
+      }else{
+        setTimeout(function(){
+          renderCipher();
+          cipherInput.focus();
+        }, 700);
+      }
+    }else{
+      msg3.classList.add('bad');
+      msg3.textContent = '조금만 더 생각해 봐! 힌트를 다시 읽어 볼까? 👀';
+      beep(170, 0.14, 'sawtooth');
+      cipherCardEl.classList.add('shake');
+      setTimeout(function(){ cipherCardEl.classList.remove('shake'); }, 440);
+    }
+  });
+
+  function winStage3(){
+    stage3Done = true;
+    beep(700, 0.09);
+    setTimeout(function(){ beep(1000, 0.09); }, 110);
+    setTimeout(function(){ beep(1300, 0.14); }, 220);
+    setLock(3, true);
+    setChip(3, 'OK');
+    setTimeout(function(){
+      showReward('🗝️', '세 번째 자물쇠 해제!', '12 · 25', '열쇠 두 개로 금고를 열어 봐', '금고로 ▶', function(){ show('4'); });
+    }, 1100);
+  }
+
+  /* ---------------- stage 4: 금고 ---------------- */
+  var vault = document.getElementById('vault');
+  var codeEl = document.getElementById('code');
+  var codeSpans = Array.prototype.slice.call(codeEl.querySelectorAll('span'));
+  var msg4 = document.getElementById('msg4');
+  var input = '';
+  var stage4Done = false;
+
+  function renderCode(){
+    for(var i = 0; i < 4; i++){
+      var ch = input.charAt(i);
+      codeSpans[i].textContent = ch || '_';
+      codeSpans[i].classList.toggle('filled', !!ch);
+    }
+  }
+
+  function resetStage4(){
+    input = '';
+    stage4Done = false;
+    renderCode();
+    vault.classList.remove('open');
+    msg4.textContent = '';
+    msg4.classList.remove('bad');
+  }
+
+  function tryOpen(){
+    if(stage4Done) return;
+    if(input.length < 4){
+      msg4.classList.add('bad');
+      msg4.textContent = '4자리를 다 채워 줘!';
+      beep(220, 0.1, 'sawtooth');
+      return;
+    }
+    if(input === '1225'){
+      stage4Done = true;
+      vault.classList.add('open');
+      msg4.classList.remove('bad');
+      msg4.textContent = '짠! 금고가 열렸어 🎉';
+      beep(600, 0.1);
+      setTimeout(function(){ beep(900, 0.1); }, 120);
+      setTimeout(function(){ beep(1250, 0.16); }, 250);
+      setLock(4, true);
+      setChip(4, 'OK');
+      setTimeout(function(){
+        showReward('🎁', '금고 해제!', '1225', '네 번째 자물쇠까지 전부 해제!', '선물 받기 🎁', finish);
+      }, 1050);
+    }else{
+      msg4.classList.add('bad');
+      msg4.textContent = '삑 — 금고가 꿈쩍도 안 해. 다시!';
+      beep(150, 0.18, 'sawtooth');
+      codeEl.classList.add('shake');
+      setTimeout(function(){ codeEl.classList.remove('shake'); }, 460);
+      setTimeout(function(){ input = ''; renderCode(); }, 520);
+    }
+  }
+
+  document.getElementById('pad').addEventListener('click', function(e){
+    var key = e.target.closest ? e.target.closest('.key') : null;
+    if(!key || stage4Done) return;
+    var act = key.getAttribute('data-act');
+    if(act === 'del'){
+      input = input.slice(0, -1);
+      renderCode();
+      beep(300, 0.06);
+      return;
+    }
+    if(act === 'go'){
+      tryOpen();
+      return;
+    }
+    var d = key.getAttribute('data-d');
+    if(d && input.length < 4){
+      input += d;
+      renderCode();
+      beep(420 + input.length * 40, 0.05);
+      if(input.length === 4) setTimeout(tryOpen, 240);
+    }
+  });
+
+  var hintBtn = document.getElementById('hintBtn');
+  var hintBox = document.getElementById('hintBox');
+  hintBtn.addEventListener('click', function(){
+    var willShow = hintBox.hidden;
+    hintBox.hidden = !willShow;
+    hintBtn.setAttribute('aria-expanded', willShow ? 'true' : 'false');
+    hintBtn.textContent = willShow ? '💡 힌트 접기' : '💡 힌트 보기';
+    beep(640, 0.05);
+  });
+
+  /* ---------------- finish / reset ---------------- */
+  function finish(){
+    show('clear');
+    burst();
+    if(!reduceMotion) setTimeout(burst, 700);
+    beep(880, 0.1);
+    setTimeout(function(){ beep(1100, 0.1); }, 110);
+    setTimeout(function(){ beep(1320, 0.18); }, 220);
+  }
+
+  document.getElementById('againBtn').addEventListener('click', function(){
+    setLock(1, false);
+    setLock(2, false);
+    setLock(3, false);
+    setLock(4, false);
+    setChip(1, '?');
+    setChip(2, '?');
+    setChip(3, '?');
+    setChip(4, '?');
+    resetStage1();
+    resetStage2();
+    resetStage3();
+    resetStage4();
+    hintBox.hidden = true;
+    hintBtn.setAttribute('aria-expanded', 'false');
+    hintBtn.textContent = '💡 힌트 보기';
+    beep(520, 0.08);
+    show('intro');
+  });
+
+  document.getElementById('startBtn').addEventListener('click', function(){
+    beep(760, 0.08);
+    setTimeout(function(){ beep(1140, 0.12); }, 90);
+    show('1');
+  });
+
+  /* ---------------- boot ---------------- */
+  paint(document.getElementById('santaArt'), SANTA, SANTA_PAL);
+  paint(document.getElementById('giftArt'), KNIT, KNIT_PAL);
+  renderCipher();
+  renderCode();
+  show('intro');
+})();
+</script>
+</body>
+</html>
