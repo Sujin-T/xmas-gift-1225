@@ -575,7 +575,7 @@ body{
         <span class="spark sp3"></span>
         <span class="spark sp4"></span>
       </div>
-      <h1 class="clear-title">짜잔! 옷 선물 획득 🧶</h1>
+      <h1 class="clear-title">짜잔! 선물 획득! 🎁</h1>
 
       <div class="letter">
         <div class="letter-top">💌 호빈에게</div>
@@ -588,7 +588,7 @@ body{
       </div>
 
       <div class="giftbox-info">
-        <div class="gi-head">🧶 오늘의 서프라이즈 선물</div>
+        <div class="gi-head">🎁 오늘의 서프라이즈 선물</div>
         <p class="gi-main">자, 오빠 맘에 들진 모르겠지만 준비해 봤어!<br>실물로 이제 갖다줄게 잠시만 ㅎㅎ</p>
         <ul class="gi-list">
           <li><span>소원권 1매 · 추가 선물</span> 이루고 싶은 소원 하나,<br>언제든지 들어줄게 !</li>
@@ -660,25 +660,25 @@ body{
   ];
   var TREE_PAL = {T:'#166534', g:'#22c55e', N:'#7c4a2d', S:'#fbbf24'};
 
-  var KNIT = [
-    '................',
-    '....KKKKKKKK....',
-    '...KBBNNNNBBK...',
-    '..KBBBBBBBBBBK..',
-    '.KBBbBBBBBBbBBK.',
-    'KBBbBBBBBBBBbBBK',
-    'KBBKBBBBPBBBKBBK',
-    'KBBKBBBBBBBBKBBK',
-    'KnnKBBBBBBBBKnnK',
-    '.KK.KBBBBBBK.KK.',
-    '....KBBBBBBK....',
-    '....KBBBBBBK....',
-    '....KBBBBBBK....',
-    '....KNNNNNNK....',
-    '....KKKKKKKK....',
+  var GIFT = [
+    '...GGG....GGG...',
+    '..GgggG..GgggG..',
+    '..GgGGG..GGGgG..',
+    '...GGdGGGGdGG...',
+    '......gGGd......',
+    '.KKKKKKgGKKKKKK.',
+    '.KllRRRgGRRRRrK.',
+    '.KKKKKKgGKKKKKK.',
+    '..KllRRgGRRrrK..',
+    '..KlRRRgGRRrrK..',
+    '..KlRgRgGRRrrK..',
+    '..KlRRRgGRRrrK..',
+    '..KrRRRgGRRrrK..',
+    '..KrrrrdGrrrrK..',
+    '..KKKKKddKKKKK..',
     '................'
   ];
-  var KNIT_PAL = {B:'#5b8fd9', b:'#8bb8f0', N:'#355d99', n:'#355d99', P:'#fde68a', K:'#0b1220'};
+  var GIFT_PAL = {K:'#0b1220', R:'#e11d48', r:'#9f1239', l:'#fb7185', G:'#fbbf24', g:'#fde68a', d:'#a16207', W:'#f8fafc'};
 
   function paint(canvas, rows, pal){
     if(!canvas) return;
@@ -1233,7 +1233,7 @@ body{
 
   /* ---------------- boot ---------------- */
   paint(document.getElementById('santaArt'), SANTA, SANTA_PAL);
-  paint(document.getElementById('giftArt'), KNIT, KNIT_PAL);
+  paint(document.getElementById('giftArt'), GIFT, GIFT_PAL);
   renderCipher();
   renderCode();
   show('intro');
